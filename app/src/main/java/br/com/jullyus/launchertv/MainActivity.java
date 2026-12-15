@@ -47,10 +47,6 @@ public class MainActivity extends Activity {
         return t;
     }
 
-    private LinearLayout.Layout(int width, int height) {
-        return new LinearLayout.LayoutParams(width, height);
-    }
-
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         getWindow().getDecorView().setSystemUiVisibility(
