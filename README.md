@@ -16,8 +16,10 @@ Launcher Android para TV Box e Smart TVs com Android TV / Google TV.
 ## Compilação
 O GitHub Actions compila o APK de depuração a cada envio para main e publica o artefato LauncherTV-1.2.
 
-## Administração remota (próxima etapa)
-A versão 1.2 ainda funciona localmente e não sincroniza comandos remotos. A arquitetura e os requisitos planejados estão documentados em `docs/ADMINISTRACAO_REMOTA.md`. O painel deverá permitir cadastrar aplicativos por pacote/URL, organizar categorias e grupos de dispositivos, sincronizar a interface e administrar clientes, licenças e créditos com autenticação e trilha de auditoria.
+## Administração remota — fundação em desenvolvimento
+A base inicial do backend e painel administrativo está na branch `feature/remote-admin-foundation`, em `backend/`. Inclui API Node.js/PostgreSQL, login administrativo, cadastro de clientes/aplicativos/dispositivos/grupos, pareamento inicial, direcionamento de apps, publicação de configuração, carteira de créditos, concessão transacional de 30 dias e auditoria.
+
+**Importante:** esta fundação ainda não está implantada em um servidor público e a versão Android 1.2 ainda não está integrada à API. O fluxo de pareamento e a sincronização no Android precisam ser finalizados e testados antes de conectar TVs reais. Consulte `backend/README.md` e `docs/ADMINISTRACAO_REMOTA.md`.
 
 ## Próximas etapas
 Painel remoto multi-dispositivo, autenticação, sincronização segura, gestão de grupos e licenças/créditos administrativos exigem backend e painel web. A concessão de créditos permanece exclusiva do administrador: cada crédito equivale a 30 dias. Instalação/desinstalação silenciosa e remoção de aplicativos de terceiros dependem de provisionamento Device Owner/MDM e das permissões do dispositivo.
