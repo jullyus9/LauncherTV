@@ -13,7 +13,7 @@ const required = ["DATABASE_URL", "JWT_SECRET", "ADMIN_EMAIL", "ADMIN_PASSWORD",
 for (const key of required) if (!process.env[key]) throw new Error(`Variável obrigatória ausente: ${key}`);
 if (process.env.JWT_SECRET.length < 32) throw new Error("JWT_SECRET precisa ter pelo menos 32 caracteres.");
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.NODE_ENV === "production" ? { rejectUnauthorized: true } : false });
+const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.PGSSLMODE === "require" ? { rejectUnauthorized: true } : false });
 const app = express();
 const here = path.dirname(fileURLToPath(import.meta.url));
 app.disable("x-powered-by");
