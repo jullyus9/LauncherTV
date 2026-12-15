@@ -25,7 +25,7 @@ public class MainActivity extends Activity {
     private static final int MUTED = Color.rgb(151, 170, 196);
 
     private LinearLayout appRail;
-    private TextView heroName, heroHint, appCount, clock;
+    private TextView heroName, appCount, clock;
     private ImageView heroIcon;
     private final ArrayList<ApplicationInfo> apps = new ArrayList<>();
     private ApplicationInfo focusedApp;
@@ -112,11 +112,6 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(-1, -2);
         np.topMargin = 22;
         hero.addView(heroName, np);
-        heroHint = label("Navegue pelos aplicativos para ver os detalhes e abrir o selecionado.", 15, MUTED, false);
-        heroHint.setMaxLines(3);
-        LinearLayout.LayoutParams hintp = new LinearLayout.LayoutParams(-1, -2);
-        hintp.topMargin = 12;
-        hero.addView(heroHint, hintp);
         TextView instruction = label("OK  •  ABRIR APLICATIVO", 13, Color.WHITE, true);
         instruction.setGravity(Gravity.CENTER);
         instruction.setPadding(20, 15, 20, 15);
@@ -176,7 +171,6 @@ public class MainActivity extends Activity {
         if (!apps.isEmpty()) appRail.getChildAt(0).requestFocus();
         else {
             heroName.setText("Nenhum aplicativo encontrado");
-            heroHint.setText("Os aplicativos compatíveis aparecerão aqui quando estiverem instalados.");
             heroIcon.setImageDrawable(null);
         }
     }
@@ -225,7 +219,6 @@ public class MainActivity extends Activity {
     private void showSelected(ApplicationInfo info) {
         focusedApp = info;
         heroName.setText(pm.getApplicationLabel(info).toString());
-        heroHint.setText("Aplicativo instalado neste dispositivo. Pressione OK para iniciar.");
         try { heroIcon.setImageDrawable(pm.getApplicationIcon(info)); } catch (Exception ignored) { }
     }
 
