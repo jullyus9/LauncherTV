@@ -1,15 +1,19 @@
-# LauncherTV 1.0
+# LauncherTV 1.1
+
 Launcher Android para TV Box e Smart TVs com Android TV / Google TV.
 
-## Esta primeira versão
-- Tela inicial em modo paisagem, visual azul e preto.
-- Navegação por controle remoto (D-pad/OK) e toque.
-- Lista aplicativos instalados que podem ser abertos.
+## Interface 1.1
+- Identidade visual azul e preto, com tela em paisagem e modo imersivo.
+- Área de destaque atualizada em tempo real conforme o foco muda entre aplicativos.
+- Ícones e nomes dos aplicativos em uma faixa horizontal navegável.
+- Cartão de aplicativo selecionado com realce azul e animação suave.
+- Navegação por controle remoto (D-pad/OK), tecla Menu para configurações e toque.
+- Identificação automática dos aplicativos instalados que podem ser abertos.
+- Atualização da lista ao retornar à tela.
 - Pode ser escolhida como aplicativo HOME nas configurações do Android.
-- Atualiza a lista ao retornar à tela.
 
 ## Compilação
-O GitHub Actions compila o APK de depuração a cada envio para main e publica o artefato LauncherTV-1.0.
+O GitHub Actions compila o APK de depuração a cada envio para main e publica o artefato LauncherTV-1.1.
 
 ## Próximas etapas
-Painel remoto multi-dispositivo, autenticação, sincronização segura, gestão de grupos e licenças/créditos administrativos exigem backend e painel web. Instalação/desinstalação silenciosa também depende de provisionamento Device Owner/MDM e das permissões do dispositivo.
+Painel remoto multi-dispositivo, autenticação, sincronização segura, gestão de grupos e licenças/créditos administrativos exigem backend e painel web. A concessão de créditos permanece exclusiva do administrador: cada crédito equivale a 30 dias. Instalação/desinstalação silenciosa e remoção de aplicativos de terceiros dependem de provisionamento Device Owner/MDM e das permissões do dispositivo.
