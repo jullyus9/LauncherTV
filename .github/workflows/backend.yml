@@ -1,0 +1,26 @@
+name: Backend validation
+on:
+  push:
+    branches: ["feature/remote-admin-foundation", "main"]
+    paths: ["backend/**", ".github/workflows/backend.yml"]
+  pull_request:
+    paths: ["backend/**", ".github/workflows/backend.yml"]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate JavaScript syntax
+        run: |
+          node --check backend/src/server.js
+          node --check backend/public/admin.js
+      - name: Validate required files
+        run: |
+          test -s backend/sql/schema.sql
+          test -s backend/Dockerfile
+          test -s backend/docker-compose.yml
