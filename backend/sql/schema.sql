@@ -25,12 +25,14 @@ CREATE TABLE IF NOT EXISTS apps (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE TABLE IF NOT EXISTS app_targets (
+  id BIGSERIAL PRIMARY KEY,
   app_id UUID NOT NULL REFERENCES apps(id) ON DELETE CASCADE,
   device_id UUID REFERENCES devices(id) ON DELETE CASCADE,
   group_id UUID REFERENCES device_groups(id) ON DELETE CASCADE,
-  PRIMARY KEY (app_id, device_id, group_id),
-  CHECK (device_id IS NOT NULL OR group_id IS NOT NULL)
+  CHECK ((device_id IS NOT NULL AND group_id IS NULL) OR (device_id IS NULL AND group_id IS NOT NULL))
 );
+CREATE UNIQUE INDEX IF NOT EXISTS idx_app_targets_device ON app_targets(app_id,device_id) WHERE device_id IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS idx_app_targets_group ON app_targets(app_id,group_id) WHERE group_id IS NOT NULL;
 CREATE TABLE IF NOT EXISTS credit_wallets (
   client_id UUID PRIMARY KEY REFERENCES clients(id) ON DELETE CASCADE,
   balance INTEGER NOT NULL DEFAULT 0 CHECK (balance >= 0)
