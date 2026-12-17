@@ -1,25 +1,23 @@
-# LauncherTV 1.2
+# LauncherTV 1.3
 
 Launcher Android para TV Box e Smart TVs com Android TV / Google TV.
 
-## Interface 1.1
-- Identidade visual azul e preto, com tela em paisagem e modo imersivo.
-- Área de destaque atualizada em tempo real conforme o foco muda entre aplicativos.
-- Ícones e nomes dos aplicativos em uma faixa horizontal navegável.
-- Cartão de aplicativo selecionado com realce azul e animação suave.
-- Área de destaque exibe somente o ícone e o nome do aplicativo, sem descrição abaixo.
-- Navegação por controle remoto (D-pad/OK), tecla Menu para configurações e toque.
-- Identificação automática dos aplicativos instalados que podem ser abertos.
+## Interface 1.3
+- Identidade premium azul e preto, tela horizontal e modo imersivo.
+- Menu lateral com Início, Aplicativos, Favoritos e Configurações.
+- Área de destaque em formato amplo e cartões com foco azul e animações suaves.
+- Catálogo automático dos aplicativos instalados que podem ser abertos.
+- Opção **Adicionar** para escolher aplicativos e fixá-los nos Favoritos.
+- Favoritos persistidos localmente entre reinicializações.
+- Menu de contexto por pressão longa para abrir ou favoritar aplicativos.
+- Navegação por controle remoto (D-pad/OK), tecla Menu e toque.
 - Atualização da lista ao retornar à tela.
 - Pode ser escolhida como aplicativo HOME nas configurações do Android.
 
+## Administração remota
+A branch `feature/remote-admin-foundation` contém a fundação inicial de backend Node.js/PostgreSQL e painel administrativo. Esta versão Android 1.3 ainda funciona localmente; a conexão remota não é simulada nem ativada sem domínio HTTPS, pareamento seguro e integração validada. Consulte `backend/README.md` e `docs/ADMINISTRACAO_REMOTA.md`.
+
+Regras de negócio preservadas: somente o administrador concede créditos; cada crédito corresponde a 30 dias; toda concessão deve ter histórico e auditoria. Instalação/remoção silenciosa de aplicativos exige provisionamento Device Owner/MDM.
+
 ## Compilação
-O GitHub Actions compila o APK de depuração a cada envio para main e publica o artefato LauncherTV-1.2.
-
-## Administração remota — fundação em desenvolvimento
-A base inicial do backend e painel administrativo está na branch `feature/remote-admin-foundation`, em `backend/`. Inclui API Node.js/PostgreSQL, login administrativo, cadastro de clientes/aplicativos/dispositivos/grupos, pareamento inicial, direcionamento de apps, publicação de configuração, carteira de créditos, concessão transacional de 30 dias e auditoria.
-
-**Importante:** esta fundação ainda não está implantada em um servidor público e a versão Android 1.2 ainda não está integrada à API. O fluxo de pareamento e a sincronização no Android precisam ser finalizados e testados antes de conectar TVs reais. Consulte `backend/README.md` e `docs/ADMINISTRACAO_REMOTA.md`.
-
-## Próximas etapas
-Painel remoto multi-dispositivo, autenticação, sincronização segura, gestão de grupos e licenças/créditos administrativos exigem backend e painel web. A concessão de créditos permanece exclusiva do administrador: cada crédito equivale a 30 dias. Instalação/desinstalação silenciosa e remoção de aplicativos de terceiros dependem de provisionamento Device Owner/MDM e das permissões do dispositivo.
+O GitHub Actions compila o APK de depuração e publica dois artefatos: APK e pacote completo do código-fonte correspondente ao commit compilado. Acompanhe em **Actions → Build Android APK**.
