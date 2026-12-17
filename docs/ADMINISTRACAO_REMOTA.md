@@ -32,13 +32,26 @@ Criar um painel web privado, controlado exclusivamente pelo proprietário, para 
 - Toda concessão ou alteração deve gerar histórico imutável.
 - O dispositivo deve rejeitar configurações inválidas e preservar a última configuração válida.
 
+## Implementação iniciada — branch feature/remote-admin-foundation
+
+A primeira fundação técnica foi adicionada em `backend/`:
+- API Node.js/Express com PostgreSQL e painel web inicial em `/admin`.
+- Login administrativo com bcrypt/JWT, rate limit e restrição de origem.
+- Cadastro de clientes, catálogo de apps, dispositivos e grupos.
+- Pareamento de dispositivo por código de uso único com validade de 15 minutos.
+- Direcionamento de aplicativos por dispositivo/grupo e publicação de revisão de configuração.
+- Carteira de créditos; concessão transacional de 30 dias consumindo 1 crédito; trilha de auditoria.
+- Workflow GitHub Actions para validar sintaxe e arquivos essenciais do backend.
+
+**Limites atuais:** ainda não há implantação em domínio/servidor, integração do APK Android com o endpoint, tela completa de gestão de clientes/dispositivos, rotação de credenciais de dispositivo ou testes de segurança/produção. O pareamento gera token JWT por 30 dias; a gestão de tokens e revogação individual ainda precisa ser reforçada. Não usar com clientes ou TVs reais até concluir essas tarefas e uma revisão de segurança.
+
 ## Etapas de implementação
 
 - **Etapa 1 — concluída nesta versão 1.2:** remover a descrição do aplicativo selecionado na área de destaque e manter ícone, nome e realce visual.
-- **Etapa 2:** escolher e provisionar o backend, domínio e banco de dados; implementar autenticação e cadastro de dispositivos.
-- **Etapa 3:** painel web para catálogo de aplicativos, categorias, grupos e publicação de configurações.
-- **Etapa 4:** sincronização no Android, pareamento, cache e atualização remota.
-- **Etapa 5:** carteira administrativa de créditos, concessão manual de 30 dias, vencimentos, suspensão e auditoria.
+- **Etapa 2 — fundação criada em branch:** API, banco, autenticação administrativa, clientes, dispositivos, grupos e pareamento inicial; falta provisionar servidor/domínio e endurecer a gestão de credenciais.
+- **Etapa 3 — base inicial criada:** painel com catálogo, categorias, clientes, grupos, direcionamento e publicação; faltam refinamentos de interface e gestão completa.
+- **Etapa 4:** integrar a launcher Android à API, implementar pareamento no dispositivo, sincronização periódica, cache e atualização remota.
+- **Etapa 5 — endpoints iniciais criados:** carteira, adição manual de créditos, concessão transacional de 30 dias e auditoria; faltam telas completas de histórico/licenças e testes.
 - **Etapa 6:** testes em diferentes TV Boxes e validação das permissões disponíveis para instalação/remoção remota.
 
 ## Limite desta entrega
